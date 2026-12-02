@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Copy Asset Link
-// @version      2026-11-24
+// @version      2026-12-03
 // @author       Kawakijin
 // @description  Copy asset links from the uploads page
 // @homepageURL  https://github.com/Kawakijin/danbooru-userscripts
@@ -18,7 +18,7 @@
 const CopyButtonImage = GM_getResourceURL('AngelinaPog');
 const Squishy = { transform: ['none', 'scale(1.2, 0.5)', 'none'] };
 
-document.querySelectorAll('a[href*="/uploads/"]:has(img)').forEach(AssetLink =>
+document.querySelectorAll('a[href*="/uploads/"]:has(img):not(:has(.media-asset-image-count-icon))').forEach(AssetLink =>
 {
     AssetLink.style.position = 'relative';
 
