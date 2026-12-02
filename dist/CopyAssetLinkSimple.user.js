@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Copy Asset Link Simple
-// @version      2026-11-24
+// @version      2026-12-03
 // @author       Kawakijin
 // @description  Copy asset links from the uploads page
 // @homepageURL  https://github.com/Kawakijin/danbooru-userscripts
@@ -24,8 +24,7 @@ GM_addStyle('.xt-button { opacity: 0.7;'
           + ' filter: brightness(0.7); }');
 
 const CopySVG = GM_getResourceURL('CopySVG');
-
-document.querySelectorAll('a[href*="/uploads/"]:has(img)').forEach(AssetLink =>
+document.querySelectorAll('a[href*="/uploads/"]:has(img):not(:has(.media-asset-image-count-icon))').forEach(AssetLink =>
 {
     AssetLink.style.position = 'relative';
 
